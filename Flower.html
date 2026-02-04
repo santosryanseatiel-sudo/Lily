@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Growing Tulip</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(#87ceeb, #fefefe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: "Comic Sans MS", cursive;
+      user-select: none;
+    }
+
+    .garden {
+      position: relative;
+      width: 200px;
+      height: 300px;
+    }
+
+    .stem {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 8px;
+      height: 0;
+      background: green;
+      transform: translateX(-50%);
+      transition: height 0.5s;
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: 80px;
+      width: 40px;
+      height: 20px;
+      background: green;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .leaf.left {
+      left: 45%;
+      transform: rotate(-30deg);
+    }
+
+    .leaf.right {
+      left: 55%;
+      transform: rotate(30deg);
+    }
+
+    .flower {
+      position: absolute;
+      bottom: 140px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .petal {
+      width: 30px;
+      height: 40px;
+      background: pink;
+      border-radius: 50% 50% 0 0;
+      position: absolute;
+    }
+
+    .petal.left {
+      left: -20px;
+      transform: rotate(-20deg);
+    }
+
+    .petal.center {
+      left: 0;
+      background: hotpink;
+    }
+
+    .petal.right {
+      left: 20px;
+      transform: rotate(20deg);
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 24px;
+      color: crimson;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    .hint {
+      font-size: 14px;
+      opacity: 0.6;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="garden">
+    <div class="stem"></div>
+    <div class="leaf left leaf1"></div>
+    <div class="leaf right leaf2"></div>
+    <div class="flower">
+      <div class="petal left"></div>
+      <div class="petal center"></div>
+      <div class="petal right"></div>
+    </div>
+  </div>
+
+  <div class="message">Happy Valentine’s Day!</div>
+  <div class="hint">(Click anywhere)</div>
+
+  <script>
+    let stage = 0;
+
+    const stem = document.querySelector('.stem');
+    const leaves = document.querySelectorAll('.leaf');
+    const flower = document.querySelector('.flower');
+    const message = document.querySelector('.message');
+
+    document.body.addEventListener('click', () => {
+      stage++;
+
+      if (stage === 1) {
+        stem.style.height = '120px';
+      } 
+      else if (stage === 2) {
+        leaves.forEach(l => l.style.opacity = 1);
+      } 
+      else if (stage === 3) {
+        flower.style.opacity = 1;
+      } 
+      else if (stage === 4) {
+        message.style.opacity = 1;
+      }
+    });
+  </script>
+
+</body>
+</html>
